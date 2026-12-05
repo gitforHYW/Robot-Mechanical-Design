@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != site.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/tutorial.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="{{ '/chapters/目录.html' | relative_url }}"{% if page.path == 'chapters/目录.md' %} aria-current="page"{% endif %}>完整目录</a>
+        <a href="{{ '/chapters/preface.html' | relative_url }}"{% if page.path == 'chapters/preface.md' %} aria-current="page"{% endif %}>前言</a>
+        <a href="{{ '/chapters/第一章.html' | relative_url }}"{% if page.path == 'chapters/第一章.md' %} aria-current="page"{% endif %}>第一章</a>
+      </nav>
+    </div>
+  </header>
+
+  {% if page.home %}
+  <main id="main-content" class="home">
+    {{ content }}
+  </main>
+  {% else %}
+  <main id="main-content" class="reading-page">
+    {{ content }}
+  </main>
+  {% endif %}
+</body>
+</html>
